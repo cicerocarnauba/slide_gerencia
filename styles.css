@@ -955,7 +955,12 @@ code {
 .demo-info {
   display: flex;
   flex-direction: column;
-  gap: clamp(14px, 1.8vh, 22px);
+  gap: clamp(16px, 2.2vh, 26px);
+}
+
+.demo-info .slide-header {
+  max-width: 100%;
+  margin-bottom: 6px;
 }
 
 .demo-phone-col {
@@ -966,11 +971,11 @@ code {
 
 .phone-frame {
   position: relative;
-  height: clamp(430px, 72vh, 690px);
+  height: clamp(500px, 82vh, 840px);
   aspect-ratio: 9 / 18.8;
   background: #0A2236;
-  border-radius: 38px;
-  padding: 12px;
+  border-radius: 42px;
+  padding: 13px;
   box-shadow:
     0 24px 48px rgba(10, 34, 54, 0.24),
     inset 0 0 0 2px rgba(255, 255, 255, 0.12);
