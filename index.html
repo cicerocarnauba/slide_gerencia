@@ -385,44 +385,128 @@
             <h2 class="slide-title" data-anim="fade-up" style="--delay: 70ms">Da Sprint 3 à entrega final.</h2>
           </header>
 
-          <div class="timeline-wrapper card" data-anim="fade-up" style="--delay: 140ms">
-            <div class="timeline-stage">
-              <div class="timeline-track" aria-hidden="true">
-                <div class="timeline-track__progress"></div>
-              </div>
+          <div class="art-timeline card" data-anim="fade-up" style="--delay: 120ms">
+            <svg
+              class="art-timeline__svg"
+              viewBox="0 0 1200 180"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="metriaCurveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#0F6B7A" />
+                  <stop offset="50%" stop-color="#14919B" />
+                  <stop offset="82%" stop-color="#6FE3D8" />
+                  <stop offset="100%" stop-color="#1F3A5F" />
+                </linearGradient>
+                <filter id="curveGlow" x="-10%" y="-30%" width="120%" height="160%">
+                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
 
-              <div class="timeline-grid">
-                <div class="timeline-node" style="--node-delay: 150ms">
-                  <span class="timeline-date">29/10</span>
-                  <span class="timeline-dot"></span>
-                  <p class="timeline-desc">Módulo fotográfico antecipado</p>
+              <!-- Linha de guia estilo blueprint -->
+              <path
+                class="art-timeline__guide"
+                d="M 40 90 C 65 72, 80 56, 100 56 C 175 56, 225 124, 300 124 C 375 124, 425 56, 500 56 C 575 56, 625 124, 700 124 C 775 124, 825 56, 900 56 C 975 56, 1025 124, 1100 124 C 1130 124, 1148 106, 1165 92"
+                fill="none"
+              />
+
+              <!-- Curva principal animada -->
+              <path
+                class="art-timeline__path"
+                pathLength="1"
+                d="M 40 90 C 65 72, 80 56, 100 56 C 175 56, 225 124, 300 124 C 375 124, 425 56, 500 56 C 575 56, 625 124, 700 124 C 775 124, 825 56, 900 56 C 975 56, 1025 124, 1100 124 C 1130 124, 1148 106, 1165 92"
+                fill="none"
+                stroke="url(#metriaCurveGrad)"
+                filter="url(#curveGlow)"
+              />
+
+              <!-- Partícula luminosa percorrendo a curva -->
+              <circle class="art-timeline__pulse-orb" r="5" fill="#6FE3D8">
+                <animateMotion
+                  dur="5.5s"
+                  repeatCount="indefinite"
+                  path="M 40 90 C 65 72, 80 56, 100 56 C 175 56, 225 124, 300 124 C 375 124, 425 56, 500 56 C 575 56, 625 124, 700 124 C 775 124, 825 56, 900 56 C 975 56, 1025 124, 1100 124 C 1130 124, 1148 106, 1165 92"
+                />
+              </circle>
+            </svg>
+
+            <div class="art-timeline__grid">
+              <article class="art-node art-node--top" style="--node-delay: 180ms">
+                <div class="art-node__card">
+                  <div class="art-node__meta">
+                    <span class="art-node__date">29/10</span>
+                    <span class="art-node__index">01</span>
+                  </div>
+                  <p class="art-node__desc">Módulo fotográfico antecipado</p>
                 </div>
-                <div class="timeline-node" style="--node-delay: 330ms">
-                  <span class="timeline-date">26/11</span>
-                  <span class="timeline-dot"></span>
-                  <p class="timeline-desc">Review vira apresentação (Estação Tec.)</p>
+                <span class="art-node__stem" aria-hidden="true"></span>
+                <span class="art-node__dot" aria-hidden="true"></span>
+              </article>
+
+              <article class="art-node art-node--bottom" style="--node-delay: 420ms">
+                <span class="art-node__dot" aria-hidden="true"></span>
+                <span class="art-node__stem" aria-hidden="true"></span>
+                <div class="art-node__card">
+                  <div class="art-node__meta">
+                    <span class="art-node__date">26/11</span>
+                    <span class="art-node__index">02</span>
+                  </div>
+                  <p class="art-node__desc">Review vira apresentação (Estação Tec.)</p>
                 </div>
-                <div class="timeline-node" style="--node-delay: 510ms">
-                  <span class="timeline-date">28/11</span>
-                  <span class="timeline-dot"></span>
-                  <p class="timeline-desc">Feature Freeze e primeiro build</p>
+              </article>
+
+              <article class="art-node art-node--top" style="--node-delay: 660ms">
+                <div class="art-node__card">
+                  <div class="art-node__meta">
+                    <span class="art-node__date">28/11</span>
+                    <span class="art-node__index">03</span>
+                  </div>
+                  <p class="art-node__desc">Feature Freeze e primeiro build</p>
                 </div>
-                <div class="timeline-node" style="--node-delay: 690ms">
-                  <span class="timeline-date">30/11</span>
-                  <span class="timeline-dot"></span>
-                  <p class="timeline-desc">Merge <code>develop → main</code></p>
+                <span class="art-node__stem" aria-hidden="true"></span>
+                <span class="art-node__dot" aria-hidden="true"></span>
+              </article>
+
+              <article class="art-node art-node--bottom" style="--node-delay: 900ms">
+                <span class="art-node__dot" aria-hidden="true"></span>
+                <span class="art-node__stem" aria-hidden="true"></span>
+                <div class="art-node__card">
+                  <div class="art-node__meta">
+                    <span class="art-node__date">30/11</span>
+                    <span class="art-node__index">04</span>
+                  </div>
+                  <p class="art-node__desc">Merge <code>develop → main</code></p>
                 </div>
-                <div class="timeline-node" style="--node-delay: 870ms">
-                  <span class="timeline-date">01/12</span>
-                  <span class="timeline-dot"></span>
-                  <p class="timeline-desc">APK e release 1.0.0 enviados</p>
+              </article>
+
+              <article class="art-node art-node--top" style="--node-delay: 1140ms">
+                <div class="art-node__card">
+                  <div class="art-node__meta">
+                    <span class="art-node__date">01/12</span>
+                    <span class="art-node__index">05</span>
+                  </div>
+                  <p class="art-node__desc">APK e release 1.0.0 enviados</p>
                 </div>
-                <div class="timeline-node timeline-node--final" style="--node-delay: 1050ms">
-                  <span class="timeline-date">03/12</span>
-                  <span class="timeline-dot"></span>
-                  <p class="timeline-desc">Entrega final</p>
+                <span class="art-node__stem" aria-hidden="true"></span>
+                <span class="art-node__dot" aria-hidden="true"></span>
+              </article>
+
+              <article class="art-node art-node--bottom art-node--final" style="--node-delay: 1380ms">
+                <span class="art-node__dot" aria-hidden="true"></span>
+                <span class="art-node__stem" aria-hidden="true"></span>
+                <div class="art-node__card">
+                  <div class="art-node__meta">
+                    <span class="art-node__date">03/12</span>
+                    <span class="art-node__check" aria-hidden="true">✓</span>
+                  </div>
+                  <p class="art-node__desc">Entrega final</p>
                 </div>
-              </div>
+              </article>
             </div>
           </div>
 
