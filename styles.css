@@ -1399,7 +1399,7 @@ code {
 }
 
 /* ==================== RESPONSIVO MOBILE ==================== */
-@media (max-width: 860px) {
+@media screen and (max-width: 860px) {
   html,
   body {
     overflow: auto;
@@ -1504,15 +1504,20 @@ code {
 }
 
 @page {
-  size: landscape;
+  size: 1360px 765px;
   margin: 0;
 }
 
 @media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
   html,
   body {
     overflow: visible;
-    background: #FFFFFF;
+    background: var(--bg-slide);
   }
 
   .top-progress,
@@ -1523,24 +1528,40 @@ code {
 
   .deck-viewport {
     display: block;
+    height: auto;
+    width: auto;
     padding: 0;
   }
 
   .deck-stage {
-    width: 100%;
+    width: 1360px;
+    height: auto;
     aspect-ratio: auto;
     box-shadow: none;
     border: none;
+    overflow: visible;
   }
 
   .slide {
     position: relative;
+    display: flex !important;
     opacity: 1 !important;
     transform: none !important;
     pointer-events: auto;
+    width: 1360px;
+    height: 765px;
+    margin: 0;
     page-break-after: always;
-    aspect-ratio: 16 / 9;
-    margin-bottom: 12px;
+    break-after: page;
+  }
+
+  .slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .phone-frame {
+    height: 590px !important;
   }
 
   [data-anim],
