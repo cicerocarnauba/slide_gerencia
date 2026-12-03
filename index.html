@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=12" />
+  <link rel="stylesheet" href="./styles.css?v=13" />
 </head>
 <body>
   <!-- Barra de progresso superior -->
@@ -934,14 +934,13 @@
                   tabindex="0"
                   aria-label="Compartilhar tela do celular via scrcpy"
                 >
-                  <button
-                    type="button"
-                    class="phone-stop-btn"
-                    id="stopShareBtn"
-                    hidden
-                    title="Parar espelhamento"
-                    aria-label="Parar espelhamento"
-                  >×</button>
+                  <div class="phone-toolbar" id="phoneToolbar" hidden>
+                    <button type="button" class="phone-tool-btn" id="zoomOutBtn" title="Diminuir zoom" aria-label="Diminuir zoom">−</button>
+                    <button type="button" class="phone-tool-btn phone-tool-btn--label" id="resetViewBtn" title="Reajustar enquadramento (reset)" aria-label="Reajustar enquadramento">100%</button>
+                    <button type="button" class="phone-tool-btn" id="zoomInBtn" title="Aumentar zoom" aria-label="Aumentar zoom">+</button>
+                    <button type="button" class="phone-tool-btn" id="toggleFitBtn" title="Alternar ajustar ou preencher" aria-label="Alternar ajustar ou preencher">⤢</button>
+                    <button type="button" class="phone-tool-btn phone-tool-btn--stop" id="stopShareBtn" title="Parar espelhamento" aria-label="Parar espelhamento">×</button>
+                  </div>
 
                   <div class="phone-placeholder" id="phonePlaceholder">
                     <img src="./assets/metria-logo.svg" alt="" class="phone-placeholder__logo" />
@@ -1101,6 +1100,6 @@
     </div>
   </div>
 
-  <script src="./script.js?v=12"></script>
+  <script src="./script.js?v=13"></script>
 </body>
 </html>

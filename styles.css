@@ -1005,37 +1005,84 @@ code {
   box-shadow: none;
 }
 
-.phone-stop-btn {
-  position: absolute;
-  top: 14px;
-  right: 12px;
-  z-index: 5;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(10, 34, 54, 0.78);
-  color: #FFFFFF;
-  font-size: 16px;
-  line-height: 1;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.2s ease, background 0.2s ease;
+.phone-screen.is-draggable {
+  cursor: grab;
 }
 
-.phone-stop-btn[hidden] {
+.phone-screen.is-dragging {
+  cursor: grabbing;
+}
+
+.phone-screen.is-dragging #demoVideo {
+  transition: none;
+}
+
+.phone-toolbar {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: rgba(10, 34, 54, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(111, 227, 216, 0.25);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+  opacity: 0.45;
+  transition: opacity 0.2s ease;
+}
+
+.phone-toolbar[hidden] {
   display: none;
 }
 
-.phone-screen.is-live:hover .phone-stop-btn,
-.phone-stop-btn:focus-visible {
+.phone-screen.is-live:hover .phone-toolbar,
+.phone-toolbar:focus-within {
   opacity: 1;
 }
 
-.phone-stop-btn:hover {
-  background: var(--navy);
+.phone-tool-btn {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #F5F4F0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.phone-tool-btn--label {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  padding: 0 8px;
+}
+
+.phone-tool-btn:hover {
+  background: rgba(111, 227, 216, 0.2);
+  color: var(--mint);
+}
+
+.phone-tool-btn.is-active {
+  background: rgba(111, 227, 216, 0.24);
+  color: var(--mint);
+}
+
+.phone-tool-btn--stop:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
 }
 
 .phone-placeholder {
@@ -1075,6 +1122,14 @@ code {
   height: 100%;
   object-fit: contain;
   display: block;
+  transform-origin: center center;
+  transition: transform 0.12s ease-out;
+  user-select: none;
+  pointer-events: none;
+}
+
+#demoVideo.is-cover {
+  object-fit: cover;
 }
 
 #demoVideo[hidden] {

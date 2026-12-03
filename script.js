@@ -18,6 +18,11 @@
   const phoneScreen = document.getElementById('phoneScreen');
   const phonePlaceholder = document.getElementById('phonePlaceholder');
   const phoneHint = phonePlaceholder?.querySelector('.phone-placeholder__hint');
+  const phoneToolbar = document.getElementById('phoneToolbar');
+  const zoomOutBtn = document.getElementById('zoomOutBtn');
+  const resetViewBtn = document.getElementById('resetViewBtn');
+  const zoomInBtn = document.getElementById('zoomInBtn');
+  const toggleFitBtn = document.getElementById('toggleFitBtn');
   const demoVideo = document.getElementById('demoVideo');
   const stopShareBtn = document.getElementById('stopShareBtn');
 
@@ -26,6 +31,15 @@
   let touchStartX = null;
   let touchStartY = null;
   let activeStream = null;
+  let zoomLevel = 1;
+  let panX = 0;
+  let panY = 0;
+  let isCover = false;
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let dragOriginX = 0;
+  let dragOriginY = 0;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -208,11 +222,46 @@
     }
   });
 
+  function applyVideoTransform() {
+    if (demoVideo) {
+      demoVideo.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomLevel})`;
+    }
+    if (resetViewBtn) {
+      resetViewBtn.textContent = `${Math.round(zoomLevel * 100)}%`;
+    }
+    if (phoneScreen) {
+      phoneScreen.classList.toggle('is-draggable', Boolean(activeStream && zoomLevel > 1));
+    }
+  }
+
+  function setZoom(nextZoom) {
+    zoomLevel = Math.max(1, Math.min(2.5, Math.round(nextZoom * 100) / 100));
+    if (zoomLevel === 1) {
+      panX = 0;
+      panY = 0;
+    }
+    applyVideoTransform();
+  }
+
+  function resetVideoView() {
+    zoomLevel = 1;
+    panX = 0;
+    panY = 0;
+    isCover = false;
+    isDragging = false;
+    if (demoVideo) demoVideo.classList.remove('is-cover');
+    if (toggleFitBtn) toggleFitBtn.classList.remove('is-active');
+    if (phoneScreen) phoneScreen.classList.remove('is-dragging', 'is-draggable');
+    applyVideoTransform();
+  }
+
   function stopScreenShare() {
     if (activeStream) {
       activeStream.getTracks().forEach((track) => track.stop());
       activeStream = null;
     }
+
+    resetVideoView();
 
     if (demoVideo) {
       demoVideo.srcObject = null;
@@ -221,7 +270,7 @@
 
     if (phonePlaceholder) phonePlaceholder.hidden = false;
     if (phoneScreen) phoneScreen.classList.remove('is-live');
-    if (stopShareBtn) stopShareBtn.hidden = true;
+    if (phoneToolbar) phoneToolbar.hidden = true;
     if (phoneHint) phoneHint.textContent = 'Clique aqui para compartilhar a tela do aparelho';
   }
 
@@ -244,6 +293,7 @@
       }
 
       activeStream = stream;
+      resetVideoView();
       if (demoVideo) {
         demoVideo.srcObject = stream;
         demoVideo.hidden = false;
@@ -252,7 +302,7 @@
 
       if (phonePlaceholder) phonePlaceholder.hidden = true;
       if (phoneScreen) phoneScreen.classList.add('is-live');
-      if (stopShareBtn) stopShareBtn.hidden = false;
+      if (phoneToolbar) phoneToolbar.hidden = false;
 
       const [videoTrack] = stream.getVideoTracks();
       if (videoTrack) {
@@ -265,12 +315,22 @@
     }
   }
 
-  if (stopShareBtn) {
-    stopShareBtn.addEventListener('click', (event) => {
-      event.stopPropagation();
-      stopScreenShare();
+  if (phoneToolbar) {
+    phoneToolbar.addEventListener('click', (event) => event.stopPropagation());
+    phoneToolbar.addEventListener('pointerdown', (event) => event.stopPropagation());
+  }
+  if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => setZoom(zoomLevel - 0.15));
+  if (zoomInBtn) zoomInBtn.addEventListener('click', () => setZoom(zoomLevel + 0.15));
+  if (resetViewBtn) resetViewBtn.addEventListener('click', resetVideoView);
+  if (toggleFitBtn && demoVideo) {
+    toggleFitBtn.addEventListener('click', () => {
+      isCover = !isCover;
+      demoVideo.classList.toggle('is-cover', isCover);
+      toggleFitBtn.classList.toggle('is-active', isCover);
     });
   }
+  if (stopShareBtn) stopShareBtn.addEventListener('click', stopScreenShare);
+
   if (phoneScreen) {
     phoneScreen.addEventListener('click', () => {
       if (!activeStream) startScreenShare();
@@ -281,6 +341,34 @@
         startScreenShare();
       }
     });
+    phoneScreen.addEventListener('wheel', (event) => {
+      if (!activeStream) return;
+      event.preventDefault();
+      setZoom(zoomLevel + (event.deltaY < 0 ? 0.15 : -0.15));
+    }, { passive: false });
+    phoneScreen.addEventListener('pointerdown', (event) => {
+      if (!activeStream || zoomLevel <= 1) return;
+      isDragging = true;
+      dragStartX = event.clientX;
+      dragStartY = event.clientY;
+      dragOriginX = panX;
+      dragOriginY = panY;
+      phoneScreen.classList.add('is-dragging');
+      phoneScreen.setPointerCapture?.(event.pointerId);
+    });
+    phoneScreen.addEventListener('pointermove', (event) => {
+      if (!isDragging) return;
+      panX = dragOriginX + (event.clientX - dragStartX);
+      panY = dragOriginY + (event.clientY - dragStartY);
+      applyVideoTransform();
+    });
+    const endDrag = () => {
+      if (!isDragging) return;
+      isDragging = false;
+      phoneScreen.classList.remove('is-dragging');
+    };
+    phoneScreen.addEventListener('pointerup', endDrag);
+    phoneScreen.addEventListener('pointercancel', endDrag);
   }
 
   // Navegação por teclado
