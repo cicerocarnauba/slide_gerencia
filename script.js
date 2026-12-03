@@ -17,11 +17,9 @@
   // Controles de demonstração ao vivo (scrcpy)
   const phoneScreen = document.getElementById('phoneScreen');
   const phonePlaceholder = document.getElementById('phonePlaceholder');
+  const phoneHint = phonePlaceholder?.querySelector('.phone-placeholder__hint');
   const demoVideo = document.getElementById('demoVideo');
-  const startShareBtn = document.getElementById('startShareBtn');
-  const toggleFitBtn = document.getElementById('toggleFitBtn');
   const stopShareBtn = document.getElementById('stopShareBtn');
-  const demoStatus = document.getElementById('demoStatus');
 
   let currentIndex = 0;
   let exitTimer = null;
@@ -210,13 +208,6 @@
     }
   });
 
-  function setDemoStatus(message, isLive = false) {
-    if (!demoStatus) return;
-    const textEl = demoStatus.querySelector('span:last-child');
-    if (textEl) textEl.innerHTML = message;
-    demoStatus.classList.toggle('is-live', isLive);
-  }
-
   function stopScreenShare() {
     if (activeStream) {
       activeStream.getTracks().forEach((track) => track.stop());
@@ -226,24 +217,19 @@
     if (demoVideo) {
       demoVideo.srcObject = null;
       demoVideo.hidden = true;
-      demoVideo.classList.remove('is-cover');
     }
 
     if (phonePlaceholder) phonePlaceholder.hidden = false;
     if (phoneScreen) phoneScreen.classList.remove('is-live');
-    if (startShareBtn) startShareBtn.textContent = 'Compartilhar tela (scrcpy)';
-    if (toggleFitBtn) {
-      toggleFitBtn.hidden = true;
-      toggleFitBtn.textContent = 'Preencher tela';
-    }
     if (stopShareBtn) stopShareBtn.hidden = true;
-
-    setDemoStatus('Clique no celular ao lado ou no botão acima para selecionar a janela do <code>scrcpy</code>.', false);
+    if (phoneHint) phoneHint.textContent = 'Clique aqui para compartilhar a tela do aparelho';
   }
 
   async function startScreenShare() {
     if (!navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== 'function') {
-      setDemoStatus('Compartilhamento de tela indisponível neste contexto. Abra via HTTPS ou localhost.', false);
+      if (phoneHint) {
+        phoneHint.textContent = 'Disponível apenas via HTTPS ou localhost.';
+      }
       return;
     }
 
@@ -266,29 +252,23 @@
 
       if (phonePlaceholder) phonePlaceholder.hidden = true;
       if (phoneScreen) phoneScreen.classList.add('is-live');
-      if (startShareBtn) startShareBtn.textContent = 'Trocar janela';
-      if (toggleFitBtn) toggleFitBtn.hidden = false;
       if (stopShareBtn) stopShareBtn.hidden = false;
 
       const [videoTrack] = stream.getVideoTracks();
       if (videoTrack) {
         videoTrack.addEventListener('ended', stopScreenShare, { once: true });
       }
-
-      setDemoStatus('Espelhamento ativo ao vivo.', true);
     } catch (err) {
-      if (err && err.name !== 'AbortError' && err.name !== 'NotAllowedError') {
-        setDemoStatus('Não foi possível iniciar o compartilhamento de tela.', false);
+      if (err && err.name !== 'AbortError' && err.name !== 'NotAllowedError' && phoneHint) {
+        phoneHint.textContent = 'Não foi possível iniciar o compartilhamento de tela.';
       }
     }
   }
 
-  if (startShareBtn) startShareBtn.addEventListener('click', startScreenShare);
-  if (stopShareBtn) stopShareBtn.addEventListener('click', stopScreenShare);
-  if (toggleFitBtn && demoVideo) {
-    toggleFitBtn.addEventListener('click', () => {
-      const isCover = demoVideo.classList.toggle('is-cover');
-      toggleFitBtn.textContent = isCover ? 'Ajustar imagem' : 'Preencher tela';
+  if (stopShareBtn) {
+    stopShareBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      stopScreenShare();
     });
   }
   if (phoneScreen) {

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=11" />
+  <link rel="stylesheet" href="./styles.css?v=12" />
 </head>
 <body>
   <!-- Barra de progresso superior -->
@@ -918,25 +918,6 @@
                   <li>Exportação da planilha <code>.xlsx</code> e relatório <code>.pdf</code></li>
                 </ul>
               </article>
-
-              <div class="demo-controls-card card card--soft">
-                <span class="card__eyebrow">ESPELHAMENTO DE TELA (SCRCPY)</span>
-                <div class="demo-actions">
-                  <button type="button" class="demo-btn demo-btn--primary" id="startShareBtn">
-                    Compartilhar tela (scrcpy)
-                  </button>
-                  <button type="button" class="demo-btn demo-btn--ghost" id="toggleFitBtn" hidden>
-                    Preencher tela
-                  </button>
-                  <button type="button" class="demo-btn demo-btn--danger" id="stopShareBtn" hidden>
-                    Parar
-                  </button>
-                </div>
-                <p class="demo-status" id="demoStatus">
-                  <span class="demo-status__dot" aria-hidden="true"></span>
-                  <span>Clique no celular ao lado ou no botão acima para selecionar a janela do <code>scrcpy</code>.</span>
-                </p>
-              </div>
             </div>
 
             <div class="demo-phone-col" data-anim="scale-in" style="--delay: 220ms">
@@ -953,6 +934,15 @@
                   tabindex="0"
                   aria-label="Compartilhar tela do celular via scrcpy"
                 >
+                  <button
+                    type="button"
+                    class="phone-stop-btn"
+                    id="stopShareBtn"
+                    hidden
+                    title="Parar espelhamento"
+                    aria-label="Parar espelhamento"
+                  >×</button>
+
                   <div class="phone-placeholder" id="phonePlaceholder">
                     <img src="./assets/metria-logo.svg" alt="" class="phone-placeholder__logo" />
                     <strong class="phone-placeholder__title">Espelhar celular (scrcpy)</strong>
@@ -1112,6 +1102,6 @@
     </div>
   </div>
 
-  <script src="./script.js?v=11"></script>
+  <script src="./script.js?v=12"></script>
 </body>
 </html>
