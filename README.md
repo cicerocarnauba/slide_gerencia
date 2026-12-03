@@ -7,24 +7,23 @@ Apresentação interativa em HTML, CSS e JavaScript puros do relatório final de
 
 ---
 
-## Estrutura dos 14 Slides
+## Estrutura dos 13 Slides
 
 | Slide | Seção | Conteúdo principal |
 | :---: | --- | --- |
 | **01** | Capa | Identidade visual Metria, subtítulo e integrantes da equipe |
 | **02** | Visão do Projeto | Problema, solução offline-first, cliente, orientadoras e stack |
-| **03** | Processo e Limites do Escopo | Scrum adaptado, restrições, limitações técnicas e fora do escopo |
-| **04** | Entregas | 5 entregas e 31 Histórias de Usuário implementadas |
-| **05** | Cronograma e Divisão das Sprints | Linha do tempo da Pré-Sprint à Sprint 5 e mitigação da Sprint 6 |
-| **06** | Situação Final | KPIs de Escopo (31 HUs), Qualidade (178 testes), Custo (`R$ 0,00`) e Prazo (`03/12`) |
-| **07** | Planejado × Realizado | Comparativo de escopo, prazo, custos e marcos de destaque |
-| **08** | Riscos | Riscos ocorridos, não identificados antes e eficácia das respostas |
-| **09** | Equipe e Governança | Papéis Fullstack dos 6 membros, decisões, registro e aceite |
-| **10** | Partes Interessadas | Acompanhamento da cliente/orientadoras, validação parcial e contingência |
-| **11** | Lições Aprendidas | 4 aprendizados e o que a equipe faria diferente |
-| **12** | Avaliação Final | Critérios de sucesso, resultado, situação e próximos passos |
-| **13** | Demonstração ao Vivo | Mockup clicável de smartphone para espelhar a janela do `scrcpy` |
-| **14** | Encerramento e Evidências | Agradecimento, repositório (`59 PRs`), Release `1.0.0` e quadro ClickUp |
+| **03** | Processo, Escopo e Entregas | Scrum adaptado, restrições, fora do escopo e as 5 entregas (31 HUs) |
+| **04** | Cronograma e Divisão das Sprints | Linha do tempo da Pré-Sprint à Sprint 5 e mitigação da Sprint 6 |
+| **05** | Situação Final | KPIs de Escopo (31 HUs), Qualidade (178 testes), Custo (`R$ 0,00`) e Prazo (`03/12`) |
+| **06** | Planejado × Realizado | Comparativo de escopo, prazo, custos e marcos de destaque |
+| **07** | Riscos | Riscos ocorridos, não identificados antes e eficácia das respostas |
+| **08** | Equipe e Governança | Papéis Fullstack dos 6 membros, decisões, registro e aceite |
+| **09** | Partes Interessadas | Validação parcial, contingência e evidência fotográfica da reunião de `09/09` |
+| **10** | Lições Aprendidas | 4 aprendizados e o que a equipe faria diferente |
+| **11** | Avaliação Final | Critérios de sucesso, resultado, situação e próximos passos |
+| **12** | Demonstração ao Vivo | Mockup clicável de smartphone para espelhar a janela do `scrcpy` |
+| **13** | Encerramento e Evidências | Agradecimento, repositório (`59 PRs`), Release `1.0.0` e quadro ClickUp |
 
 ---
 
@@ -32,12 +31,12 @@ Apresentação interativa em HTML, CSS e JavaScript puros do relatório final de
 
 - **Transições direcionais suaves** entre slides ao avançar ou retroceder.
 - **Entrada escalonada** (`fade-up`, `scale-in`, `slide-right`) dos cartões, listas e badges ao ativar cada slide.
-- **Contadores animados** nos indicadores numéricos do Slide 06 (`31` HUs e `178` testes).
-- **Linha do tempo editorial animada** no Slide 05 com eixo central e marcos alternados em cards.
-- **Espelhamento de tela (`scrcpy`)** no Slide 13 usando `getDisplayMedia` direto no mockup do smartphone.
+- **Contadores animados** nos indicadores numéricos do Slide 05 (`31` HUs e `178` testes).
+- **Linha do tempo editorial animada** no Slide 04 com eixo central e marcos alternados em cards.
+- **Espelhamento de tela (`scrcpy`)** no Slide 12 com zoom, arraste e reajuste direto no mockup do smartphone.
 - **Órbitas SVG animadas** e logotipo oficial em vetor (`assets/metria-logo.svg`).
 - **Visão em grade (índice)** para pular diretamente para qualquer slide.
-- **Suporte a tela cheia, gestos de swipe (touch), URL hash (`#1`–`#14`), impressão/PDF e `prefers-reduced-motion`**.
+- **Suporte a tela cheia, gestos de swipe (touch), URL hash (`#1`–`#13`), impressão/PDF e `prefers-reduced-motion`**.
 
 ---
 
