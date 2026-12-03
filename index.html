@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
 </head>
 <body>
   <!-- Barra de progresso superior -->
@@ -388,58 +388,74 @@
             <h2 class="slide-title" data-anim="fade-up" style="--delay: 70ms">Da Sprint 3 à entrega final.</h2>
           </header>
 
-          <div class="clean-timeline" data-anim="fade-up" style="--delay: 120ms">
-            <div class="clean-timeline__bar" aria-hidden="true">
-              <div class="clean-timeline__fill"></div>
-            </div>
+          <div class="swiss-timeline" data-anim="fade-up" style="--delay: 100ms">
+            <div class="swiss-timeline__axis" aria-hidden="true"></div>
 
-            <div class="clean-timeline__grid">
-              <article class="clean-step" style="--step-delay: 140ms">
-                <div class="clean-step__head">
-                  <span class="clean-step__date">29/10</span>
-                  <span class="clean-step__num">01</span>
+            <div class="swiss-timeline__grid">
+              <article class="swiss-item swiss-item--top" style="--d: 160ms">
+                <div class="swiss-item__label">
+                  <div class="swiss-item__content">
+                    <p class="swiss-item__title">1. Módulo fotográfico antecipado</p>
+                    <span class="swiss-item__date">29/10</span>
+                  </div>
+                  <span class="swiss-item__stem" aria-hidden="true"></span>
                 </div>
-                <p class="clean-step__desc">Módulo fotográfico antecipado</p>
+                <span class="swiss-item__dot" aria-hidden="true"></span>
               </article>
 
-              <article class="clean-step" style="--step-delay: 230ms">
-                <div class="clean-step__head">
-                  <span class="clean-step__date">26/11</span>
-                  <span class="clean-step__num">02</span>
+              <article class="swiss-item swiss-item--bottom" style="--d: 280ms">
+                <span class="swiss-item__dot" aria-hidden="true"></span>
+                <div class="swiss-item__label">
+                  <span class="swiss-item__stem" aria-hidden="true"></span>
+                  <div class="swiss-item__content">
+                    <p class="swiss-item__title">2. Review vira apresentação (Estação Tec.)</p>
+                    <span class="swiss-item__date">26/11</span>
+                  </div>
                 </div>
-                <p class="clean-step__desc">Review vira apresentação (Estação Tec.)</p>
               </article>
 
-              <article class="clean-step" style="--step-delay: 320ms">
-                <div class="clean-step__head">
-                  <span class="clean-step__date">28/11</span>
-                  <span class="clean-step__num">03</span>
+              <article class="swiss-item swiss-item--top swiss-item--mid" style="--d: 400ms">
+                <div class="swiss-item__label">
+                  <div class="swiss-item__content">
+                    <p class="swiss-item__title">3. Feature Freeze e primeiro build</p>
+                    <span class="swiss-item__date">28/11</span>
+                  </div>
+                  <span class="swiss-item__stem" aria-hidden="true"></span>
                 </div>
-                <p class="clean-step__desc">Feature Freeze e primeiro build</p>
+                <span class="swiss-item__dot" aria-hidden="true"></span>
               </article>
 
-              <article class="clean-step" style="--step-delay: 410ms">
-                <div class="clean-step__head">
-                  <span class="clean-step__date">30/11</span>
-                  <span class="clean-step__num">04</span>
+              <article class="swiss-item swiss-item--bottom" style="--d: 520ms">
+                <span class="swiss-item__dot" aria-hidden="true"></span>
+                <div class="swiss-item__label">
+                  <span class="swiss-item__stem" aria-hidden="true"></span>
+                  <div class="swiss-item__content">
+                    <p class="swiss-item__title">4. Merge <code>develop → main</code></p>
+                    <span class="swiss-item__date">30/11</span>
+                  </div>
                 </div>
-                <p class="clean-step__desc">Merge <code>develop → main</code></p>
               </article>
 
-              <article class="clean-step" style="--step-delay: 500ms">
-                <div class="clean-step__head">
-                  <span class="clean-step__date">01/12</span>
-                  <span class="clean-step__num">05</span>
+              <article class="swiss-item swiss-item--top swiss-item--mid" style="--d: 640ms">
+                <div class="swiss-item__label">
+                  <div class="swiss-item__content">
+                    <p class="swiss-item__title">5. APK e release 1.0.0 enviados</p>
+                    <span class="swiss-item__date">01/12</span>
+                  </div>
+                  <span class="swiss-item__stem" aria-hidden="true"></span>
                 </div>
-                <p class="clean-step__desc">APK e release 1.0.0 enviados</p>
+                <span class="swiss-item__dot" aria-hidden="true"></span>
               </article>
 
-              <article class="clean-step clean-step--final" style="--step-delay: 590ms">
-                <div class="clean-step__head">
-                  <span class="clean-step__date">03/12</span>
-                  <span class="clean-step__num">06</span>
+              <article class="swiss-item swiss-item--bottom swiss-item--final" style="--d: 760ms">
+                <span class="swiss-item__dot" aria-hidden="true"></span>
+                <div class="swiss-item__label">
+                  <span class="swiss-item__stem" aria-hidden="true"></span>
+                  <div class="swiss-item__content">
+                    <p class="swiss-item__title">6. Entrega final</p>
+                    <span class="swiss-item__date">03/12</span>
+                  </div>
                 </div>
-                <p class="clean-step__desc">Entrega final</p>
               </article>
             </div>
           </div>
@@ -937,6 +953,6 @@
     </div>
   </div>
 
-  <script src="./script.js?v=6"></script>
+  <script src="./script.js?v=7"></script>
 </body>
 </html>
