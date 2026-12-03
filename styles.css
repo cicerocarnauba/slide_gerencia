@@ -573,17 +573,6 @@ code {
   background: rgba(230, 241, 239, 0.38);
 }
 
-.data-table--compact thead th {
-  padding: clamp(9px, 1vh, 13px) clamp(14px, 1.4vw, 20px);
-  font-size: clamp(11px, 0.95vw, 13.5px);
-}
-
-.data-table--compact tbody td {
-  padding: clamp(7px, 0.92vh, 12px) clamp(14px, 1.4vw, 20px);
-  font-size: clamp(12px, 1.02vw, 15px);
-  line-height: 1.36;
-}
-
 .badge {
   display: inline-block;
   align-self: flex-start;
@@ -711,7 +700,7 @@ code {
 
 .swiss-item__content {
   width: 100%;
-  max-width: 220px;
+  max-width: 240px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
