@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=9" />
+  <link rel="stylesheet" href="./styles.css?v=10" />
 </head>
 <body>
   <!-- Barra de progresso superior -->
@@ -22,7 +22,7 @@
     <div class="deck-stage" id="deckStage">
 
       <!-- ==================== SLIDE 01 · CAPA ==================== -->
-      <section class="slide slide--hero is-active" data-slide="1" data-title="Capa — Metria" aria-label="Slide 1 de 12: Capa">
+      <section class="slide slide--hero is-active" data-slide="1" data-title="Capa — Metria" aria-label="Slide 1 de 15: Capa">
         <div class="orbit-deco orbit-deco--hero" aria-hidden="true">
           <svg viewBox="0 0 600 600" fill="none">
             <g class="orbit-ring-slow">
@@ -76,7 +76,7 @@
       </section>
 
       <!-- ==================== SLIDE 02 · VISÃO DO PROJETO ==================== -->
-      <section class="slide" data-slide="2" data-title="Visão do Projeto" aria-label="Slide 2 de 12: Visão do Projeto">
+      <section class="slide" data-slide="2" data-title="Visão do Projeto" aria-label="Slide 2 de 15: Visão do Projeto">
         <div class="orbit-deco orbit-deco--corner" aria-hidden="true">
           <svg viewBox="0 0 420 420" fill="none">
             <g class="orbit-ring-slow">
@@ -135,12 +135,72 @@
             <img src="./assets/metria-logo.svg" alt="" class="footer-logo" />
             <span>Metria · Gerência de Projetos · UFC Quixadá 2026.2</span>
           </div>
-          <span class="footer-page">02 / 12</span>
+          <span class="footer-page">02 / 15</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 03 · ENTREGAS ==================== -->
-      <section class="slide" data-slide="3" data-title="Entregas" aria-label="Slide 3 de 12: Entregas">
+      <!-- ==================== SLIDE 03 · PROCESSO E LIMITES DO ESCOPO ==================== -->
+      <section class="slide" data-slide="3" data-title="Processo e Limites do Escopo" aria-label="Slide 3 de 15: Processo e Limites do Escopo">
+        <div class="orbit-deco orbit-deco--corner" aria-hidden="true">
+          <svg viewBox="0 0 420 420" fill="none">
+            <g class="orbit-ring-slow">
+              <circle cx="210" cy="210" r="185" stroke="#14919B" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="10 12" />
+              <circle cx="342" cy="78" r="10" fill="#6FE3D8" fill-opacity="0.85" />
+            </g>
+            <circle cx="210" cy="210" r="118" stroke="#0F6B7A" stroke-opacity="0.35" stroke-width="2" />
+            <circle cx="210" cy="210" r="24" fill="#6FE3D8" fill-opacity="0.65" class="orbit-core" />
+          </svg>
+        </div>
+
+        <div class="slide__inner">
+          <header class="slide-header">
+            <span class="kicker" data-anim="fade-up" style="--delay: 0ms">PROCESSO E ESCOPO</span>
+            <h2 class="slide-title" data-anim="fade-up" style="--delay: 70ms">Scrum adaptado, guiado pelo PMCanvas.</h2>
+          </header>
+
+          <div class="grid-3">
+            <article class="card card--accent-teal" data-anim="fade-up" style="--delay: 140ms">
+              <span class="card__eyebrow">PROCESSO UTILIZADO</span>
+              <ul class="bullet-list bullet-list--check">
+                <li>Sprints quinzenais com Planning, acompanhamento semanal e Review com a cliente</li>
+                <li>PMCanvas para escopo, premissas, restrições e riscos</li>
+                <li>ClickUp para tarefas; GitHub com <strong>59 PRs</strong>, code review e fluxo <code>develop → main</code></li>
+                <li>178 testes automatizados, Docker + Expo e Feature Freeze</li>
+              </ul>
+            </article>
+
+            <article class="card card--accent-navy" data-anim="fade-up" style="--delay: 210ms">
+              <span class="card__eyebrow">RESTRIÇÕES E LIMITAÇÕES</span>
+              <ul class="bullet-list bullet-list--alert">
+                <li>Compatibilidade obrigatória com a planilha Excel (<code>.xlsx</code>) da cliente</li>
+                <li>Uso em celulares com hardware limitado e rede instável</li>
+                <li>Ergonomia de canteiro: botões grandes e pouca digitação</li>
+                <li>GPS fraco em ambientes fechados e compressão de fotos</li>
+              </ul>
+            </article>
+
+            <article class="card card--soft" data-anim="fade-up" style="--delay: 280ms">
+              <span class="card__eyebrow">FORA DO ESCOPO (MVP)</span>
+              <ul class="bullet-list">
+                <li>Publicação em lojas oficiais (Google Play e App Store)</li>
+                <li>Versão web ou desktop administrativa</li>
+                <li>Funcionalidades secundárias fora das 5 entregas essenciais do MVP</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand">
+            <img src="./assets/metria-logo.svg" alt="" class="footer-logo" />
+            <span>Metria · Gerência de Projetos · UFC Quixadá 2026.2</span>
+          </div>
+          <span class="footer-page">03 / 15</span>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 04 · ENTREGAS ==================== -->
+      <section class="slide" data-slide="4" data-title="Entregas" aria-label="Slide 4 de 15: Entregas">
         <div class="orbit-deco orbit-deco--corner" aria-hidden="true">
           <svg viewBox="0 0 420 420" fill="none">
             <g class="orbit-ring-slow">
@@ -206,12 +266,90 @@
             <img src="./assets/metria-logo.svg" alt="" class="footer-logo" />
             <span>Metria · Gerência de Projetos · UFC Quixadá 2026.2</span>
           </div>
-          <span class="footer-page">03 / 12</span>
+          <span class="footer-page">04 / 15</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 04 · SITUAÇÃO FINAL ==================== -->
-      <section class="slide" data-slide="4" data-title="Situação Final" aria-label="Slide 4 de 12: Situação Final">
+      <!-- ==================== SLIDE 05 · DIVISÃO DAS SPRINTS ==================== -->
+      <section class="slide" data-slide="5" data-title="Divisão das Sprints" aria-label="Slide 5 de 15: Divisão das Sprints">
+        <div class="orbit-deco orbit-deco--corner" aria-hidden="true">
+          <svg viewBox="0 0 420 420" fill="none">
+            <g class="orbit-ring-slow">
+              <circle cx="210" cy="210" r="185" stroke="#14919B" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="10 12" />
+              <circle cx="342" cy="78" r="10" fill="#6FE3D8" fill-opacity="0.85" />
+            </g>
+            <circle cx="210" cy="210" r="118" stroke="#0F6B7A" stroke-opacity="0.35" stroke-width="2" />
+            <circle cx="210" cy="210" r="24" fill="#6FE3D8" fill-opacity="0.65" class="orbit-core" />
+          </svg>
+        </div>
+
+        <div class="slide__inner">
+          <header class="slide-header">
+            <span class="kicker" data-anim="fade-up" style="--delay: 0ms">TEMPO · DIVISÃO DAS SPRINTS</span>
+            <h2 class="slide-title" data-anim="fade-up" style="--delay: 70ms">Metas e resultados de cada sprint.</h2>
+          </header>
+
+          <div class="table-card card" data-anim="fade-up" style="--delay: 140ms">
+            <table class="data-table data-table--compact">
+              <thead>
+                <tr>
+                  <th style="width: 24%">Sprint / Período</th>
+                  <th style="width: 39%">Meta planejada</th>
+                  <th style="width: 37%">Resultado alcançado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Pré-Sprints (20/08–10/09)</strong></td>
+                  <td>Coleta com stakeholders, requisitos, arquitetura e protótipo</td>
+                  <td>Artefatos validados com cliente e orientadoras</td>
+                </tr>
+                <tr>
+                  <td><strong>Sprint 1 (10/09–24/09)</strong></td>
+                  <td>Módulo Base e Registro de Medição</td>
+                  <td>Entregue e validado com a cliente em 24/09</td>
+                </tr>
+                <tr>
+                  <td><strong>Sprint 2 (24/09–08/10)</strong></td>
+                  <td>Importação Orçamentária e Gestão de Ciclos</td>
+                  <td>Entregue e validado com a cliente em 08/10</td>
+                </tr>
+                <tr>
+                  <td><strong>Sprint 3 (08/10–29/10)</strong></td>
+                  <td>Controle arquitetural + Fotografia (antecipada)</td>
+                  <td>Módulo fotográfico, GPS e prévia entregues em 29/10</td>
+                </tr>
+                <tr>
+                  <td><strong>Sprint 4 (29/10–12/11)</strong></td>
+                  <td>Sincronização Offline-First, relatórios e correções</td>
+                  <td>5 entregas na <code>develop</code> e validadas em 12/11</td>
+                </tr>
+                <tr>
+                  <td><strong>Sprint 5 (12/11–03/12)</strong></td>
+                  <td>Estabilização, UX/UI + 10 subtarefas da Sprint 6</td>
+                  <td>100% na <code>main</code>, 178 testes, Release 1.0.0 em 01/12</td>
+                </tr>
+                <tr>
+                  <td><strong>Sprint 6 (planejada)</strong></td>
+                  <td>Entrega final do sistema Metria</td>
+                  <td>Removida pela disciplina; absorvida pela Sprint 5</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand">
+            <img src="./assets/metria-logo.svg" alt="" class="footer-logo" />
+            <span>Metria · Gerência de Projetos · UFC Quixadá 2026.2</span>
+          </div>
+          <span class="footer-page">05 / 15</span>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 06 · SITUAÇÃO FINAL ==================== -->
+      <section class="slide" data-slide="6" data-title="Situação Final" aria-label="Slide 6 de 15: Situação Final">
         <div class="orbit-deco orbit-deco--corner" aria-hidden="true">
           <svg viewBox="0 0 420 420" fill="none">
             <g class="orbit-ring-slow">
@@ -285,12 +423,12 @@
             <img src="./assets/metria-logo.svg" alt="" class="footer-logo" />
             <span>Metria · Gerência de Projetos · UFC Quixadá 2026.2</span>
           </div>
-          <span class="footer-page">04 / 12</span>
+          <span class="footer-page">06 / 15</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 05 · PLANEJADO × REALIZADO ==================== -->
-      <section class="slide" data-slide="5" data-title="Planejado × Realizado" aria-label="Slide 5 de 12: Planejado versus Realizado">
+      <!-- ==================== SLIDE 07 · PLANEJADO × REALIZADO ==================== -->
+      <section class="slide" data-slide="7" data-title="Planejado × Realizado" aria-label="Slide 7 de 15: Planejado versus Realizado">
         <div class="orbit-deco orbit-deco--corner" aria-hidden="true">
           <svg viewBox="0 0 420 420" fill="none">
             <g class="orbit-ring-slow">
@@ -362,12 +500,12 @@
             <img src="./assets/metria-logo.svg" alt="" class="footer-logo" />
             <span>Metria · Gerência de Projetos · UFC Quixadá 2026.2</span>
           </div>
-          <span class="footer-page">05 / 12</span>
+          <span class="footer-page">07 / 15</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 06 · CRONOGRAMA ==================== -->
-      <section class="slide" data-slide="6" data-title="Cronograma" aria-label="Slide 6 de 12: Cronograma">
+      <!-- ==================== SLIDE 08 · CRONOGRAMA ==================== -->
+      <section class="slide" data-slide="8" data-title="Cronograma" aria-label="Slide 8 de 15: Cronograma">
         <div class="orbit-deco orbit-deco--corner" aria-hidden="true">
           <svg viewBox="0 0 420 420" fill="none">
             <g class="orbit-ring-slow">
@@ -478,12 +616,12 @@
             <img src="./assets/metria-logo.svg" alt="" class="footer-logo" />
             <span>Metria · Gerência de Projetos · UFC Quixadá 2026.2</span>
           </div>
-          <span class="footer-page">06 / 12</span>
+          <span class="footer-page">08 / 15</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 07 · RISCOS ==================== -->
-      <section class="slide" data-slide="7" data-title="Riscos" aria-label="Slide 7 de 12: Riscos">
+      <!-- ==================== SLIDE 09 · RISCOS ==================== -->
+      <section class="slide" data-slide="9" data-title="Riscos" aria-label="Slide 9 de 15: Riscos">
         <div class="orbit-deco orbit-deco--corner" aria-hidden="true">
           <svg viewBox="0 0 420 420" fill="none">
             <g class="orbit-ring-slow">
@@ -539,12 +677,12 @@
             <img src="./assets/metria-logo.svg" alt="" class="footer-logo" />
             <span>Metria · Gerência de Projetos · UFC Quixadá 2026.2</span>
           </div>
-          <span class="footer-page">07 / 12</span>
+          <span class="footer-page">09 / 15</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 08 · EQUIPE E GOVERNANÇA ==================== -->
-      <section class="slide" data-slide="8" data-title="Equipe e Governança" aria-label="Slide 8 de 12: Equipe e Governança">
+      <!-- ==================== SLIDE 10 · EQUIPE E GOVERNANÇA ==================== -->
+      <section class="slide" data-slide="10" data-title="Equipe e Governança" aria-label="Slide 10 de 15: Equipe e Governança">
         <div class="orbit-deco orbit-deco--corner" aria-hidden="true">
           <svg viewBox="0 0 420 420" fill="none">
             <g class="orbit-ring-slow">
@@ -633,12 +771,12 @@
             <img src="./assets/metria-logo.svg" alt="" class="footer-logo" />
             <span>Metria · Gerência de Projetos · UFC Quixadá 2026.2</span>
           </div>
-          <span class="footer-page">08 / 12</span>
+          <span class="footer-page">10 / 15</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 09 · PARTES INTERESSADAS ==================== -->
-      <section class="slide" data-slide="9" data-title="Partes Interessadas" aria-label="Slide 9 de 12: Partes Interessadas">
+      <!-- ==================== SLIDE 11 · PARTES INTERESSADAS ==================== -->
+      <section class="slide" data-slide="11" data-title="Partes Interessadas" aria-label="Slide 11 de 15: Partes Interessadas">
         <div class="orbit-deco orbit-deco--corner" aria-hidden="true">
           <svg viewBox="0 0 420 420" fill="none">
             <g class="orbit-ring-slow">
@@ -696,12 +834,12 @@
             <img src="./assets/metria-logo.svg" alt="" class="footer-logo" />
             <span>Metria · Gerência de Projetos · UFC Quixadá 2026.2</span>
           </div>
-          <span class="footer-page">09 / 12</span>
+          <span class="footer-page">11 / 15</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 10 · LIÇÕES APRENDIDAS ==================== -->
-      <section class="slide" data-slide="10" data-title="Lições Aprendidas" aria-label="Slide 10 de 12: Lições Aprendidas">
+      <!-- ==================== SLIDE 12 · LIÇÕES APRENDIDAS ==================== -->
+      <section class="slide" data-slide="12" data-title="Lições Aprendidas" aria-label="Slide 12 de 15: Lições Aprendidas">
         <div class="orbit-deco orbit-deco--corner" aria-hidden="true">
           <svg viewBox="0 0 420 420" fill="none">
             <g class="orbit-ring-slow">
@@ -751,12 +889,12 @@
             <img src="./assets/metria-logo.svg" alt="" class="footer-logo" />
             <span>Metria · Gerência de Projetos · UFC Quixadá 2026.2</span>
           </div>
-          <span class="footer-page">10 / 12</span>
+          <span class="footer-page">12 / 15</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 11 · AVALIAÇÃO FINAL ==================== -->
-      <section class="slide" data-slide="11" data-title="Avaliação Final" aria-label="Slide 11 de 12: Avaliação Final">
+      <!-- ==================== SLIDE 13 · AVALIAÇÃO FINAL ==================== -->
+      <section class="slide" data-slide="13" data-title="Avaliação Final" aria-label="Slide 13 de 15: Avaliação Final">
         <div class="orbit-deco orbit-deco--corner" aria-hidden="true">
           <svg viewBox="0 0 420 420" fill="none">
             <g class="orbit-ring-slow">
@@ -825,12 +963,99 @@
             <img src="./assets/metria-logo.svg" alt="" class="footer-logo" />
             <span>Metria · Gerência de Projetos · UFC Quixadá 2026.2</span>
           </div>
-          <span class="footer-page">11 / 12</span>
+          <span class="footer-page">13 / 15</span>
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 12 · ENCERRAMENTO ==================== -->
-      <section class="slide slide--hero" data-slide="12" data-title="Encerramento" aria-label="Slide 12 de 12: Encerramento">
+      <!-- ==================== SLIDE 14 · DEMONSTRAÇÃO AO VIVO ==================== -->
+      <section class="slide" data-slide="14" data-title="Demonstração ao Vivo (Protótipo)" aria-label="Slide 14 de 15: Demonstração ao Vivo">
+        <div class="orbit-deco orbit-deco--corner" aria-hidden="true">
+          <svg viewBox="0 0 420 420" fill="none">
+            <g class="orbit-ring-slow">
+              <circle cx="210" cy="210" r="185" stroke="#14919B" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="10 12" />
+              <circle cx="342" cy="78" r="10" fill="#6FE3D8" fill-opacity="0.85" />
+            </g>
+            <circle cx="210" cy="210" r="118" stroke="#0F6B7A" stroke-opacity="0.35" stroke-width="2" />
+            <circle cx="210" cy="210" r="24" fill="#6FE3D8" fill-opacity="0.65" class="orbit-core" />
+          </svg>
+        </div>
+
+        <div class="slide__inner">
+          <header class="slide-header">
+            <span class="kicker" data-anim="fade-up" style="--delay: 0ms">DEMONSTRAÇÃO AO VIVO · PROTÓTIPO</span>
+            <h2 class="slide-title" data-anim="fade-up" style="--delay: 70ms">Metria em uso no celular.</h2>
+          </header>
+
+          <div class="demo-layout">
+            <div class="demo-info" data-anim="fade-up" style="--delay: 140ms">
+              <article class="card card--accent-teal">
+                <span class="card__eyebrow">ROTEIRO DA DEMONSTRAÇÃO</span>
+                <ul class="bullet-list bullet-list--check">
+                  <li>Importação da planilha orçamentária <code>.xlsx</code></li>
+                  <li>Lançamento de medições offline-first por ciclo</li>
+                  <li>Captura fotográfica vinculada ao serviço e GPS</li>
+                  <li>Exportação da planilha <code>.xlsx</code> e relatório <code>.pdf</code></li>
+                </ul>
+              </article>
+
+              <div class="demo-controls-card card card--soft">
+                <span class="card__eyebrow">ESPELHAMENTO DE TELA (SCRCPY)</span>
+                <div class="demo-actions">
+                  <button type="button" class="demo-btn demo-btn--primary" id="startShareBtn">
+                    Compartilhar tela (scrcpy)
+                  </button>
+                  <button type="button" class="demo-btn demo-btn--ghost" id="toggleFitBtn" hidden>
+                    Preencher tela
+                  </button>
+                  <button type="button" class="demo-btn demo-btn--danger" id="stopShareBtn" hidden>
+                    Parar
+                  </button>
+                </div>
+                <p class="demo-status" id="demoStatus">
+                  <span class="demo-status__dot" aria-hidden="true"></span>
+                  <span>Clique no celular ao lado ou no botão acima para selecionar a janela do <code>scrcpy</code>.</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="demo-phone-col" data-anim="scale-in" style="--delay: 220ms">
+              <div class="phone-frame">
+                <div class="phone-notch" aria-hidden="true">
+                  <span class="phone-speaker"></span>
+                  <span class="phone-camera"></span>
+                </div>
+
+                <div
+                  class="phone-screen"
+                  id="phoneScreen"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Compartilhar tela do celular via scrcpy"
+                >
+                  <div class="phone-placeholder" id="phonePlaceholder">
+                    <img src="./assets/metria-logo.svg" alt="" class="phone-placeholder__logo" />
+                    <strong class="phone-placeholder__title">Espelhar celular (scrcpy)</strong>
+                    <span class="phone-placeholder__hint">Clique aqui para compartilhar a tela do aparelho</span>
+                  </div>
+
+                  <video id="demoVideo" autoplay playsinline muted hidden></video>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="footer-brand">
+            <img src="./assets/metria-logo.svg" alt="" class="footer-logo" />
+            <span>Metria · Gerência de Projetos · UFC Quixadá 2026.2</span>
+          </div>
+          <span class="footer-page">14 / 15</span>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 15 · ENCERRAMENTO ==================== -->
+      <section class="slide slide--hero" data-slide="15" data-title="Encerramento e Evidências" aria-label="Slide 15 de 15: Encerramento">
         <div class="orbit-deco orbit-deco--hero" aria-hidden="true">
           <svg viewBox="0 0 600 600" fill="none">
             <g class="orbit-ring-slow">
@@ -851,7 +1076,7 @@
         </div>
 
         <div class="slide__inner slide__inner--closing">
-          <span class="kicker" data-anim="fade-up" style="--delay: 0ms">ENCERRAMENTO</span>
+          <span class="kicker" data-anim="fade-up" style="--delay: 0ms">ENCERRAMENTO · EVIDÊNCIAS</span>
 
           <div class="closing-header" data-anim="fade-up" style="--delay: 80ms">
             <img src="./assets/metria-logo.svg" alt="Logotipo Metria" class="closing-logo float-logo" />
@@ -861,7 +1086,7 @@
             </div>
           </div>
 
-          <div class="grid-2 closing-cards">
+          <div class="grid-3 closing-cards">
             <article class="card card--accent-teal" data-anim="fade-up" style="--delay: 180ms">
               <span class="card__eyebrow">REPOSITÓRIO NO GITHUB</span>
               <a
@@ -870,8 +1095,9 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                github.com/Layssaoliveira26/Projeto-Integrado-3 ↗
+                Layssaoliveira26/Projeto-Integrado-3 ↗
               </a>
+              <span class="card-text-sm">59 PRs mesclados · 178 testes</span>
             </article>
 
             <article class="card card--soft" data-anim="fade-up" style="--delay: 240ms">
@@ -882,13 +1108,27 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                APK standalone enviado em 01/12/2026 ↗
+                APK standalone (01/12/2026) ↗
               </a>
+              <span class="card-text-sm">Tag 1.0.0 com <code>Metria.apk</code></span>
+            </article>
+
+            <article class="card card--accent-navy" data-anim="fade-up" style="--delay: 300ms">
+              <span class="card__eyebrow">GESTÃO NO CLICKUP</span>
+              <a
+                class="repo-link"
+                href="https://app.clickup.com/90171473250/v/li/901716350263"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Quadro de sprints e tarefas ↗
+              </a>
+              <span class="card-text-sm">Issues #47–#49 e backlog</span>
             </article>
           </div>
         </div>
 
-        <footer class="slide-footer slide-footer--hero" data-anim="fade-up" style="--delay: 300ms">
+        <footer class="slide-footer slide-footer--hero" data-anim="fade-up" style="--delay: 340ms">
           <div class="footer-brand">
             <img src="./assets/metria-logo.svg" alt="" class="footer-logo" />
             <span>Metria · Gerência de Projetos · UFC Quixadá 2026.2</span>
@@ -907,7 +1147,7 @@
     </button>
 
     <button type="button" class="ctrl-counter" id="gridToggleBtn" title="Abrir visão geral (G)">
-      <span id="slideCounter">01 / 12</span>
+      <span id="slideCounter">01 / 15</span>
     </button>
 
     <button type="button" class="ctrl-btn" id="nextBtn" aria-label="Próximo slide (Seta direita)">
@@ -941,7 +1181,7 @@
       <header class="overview-header">
         <div>
           <span class="kicker">METRIA · RELATÓRIO FINAL</span>
-          <h3>Índice da Apresentação (12 slides)</h3>
+          <h3>Índice da Apresentação (15 slides)</h3>
         </div>
         <button type="button" class="ctrl-btn" id="closeOverviewBtn" aria-label="Fechar índice (Esc)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -951,6 +1191,6 @@
     </div>
   </div>
 
-  <script src="./script.js?v=9"></script>
+  <script src="./script.js?v=10"></script>
 </body>
 </html>

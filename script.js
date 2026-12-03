@@ -14,10 +14,20 @@
   const fullscreenBtn = document.getElementById('fullscreenBtn');
   const deckStage = document.getElementById('deckStage');
 
+  // Controles de demonstração ao vivo (scrcpy)
+  const phoneScreen = document.getElementById('phoneScreen');
+  const phonePlaceholder = document.getElementById('phonePlaceholder');
+  const demoVideo = document.getElementById('demoVideo');
+  const startShareBtn = document.getElementById('startShareBtn');
+  const toggleFitBtn = document.getElementById('toggleFitBtn');
+  const stopShareBtn = document.getElementById('stopShareBtn');
+  const demoStatus = document.getElementById('demoStatus');
+
   let currentIndex = 0;
   let exitTimer = null;
   let touchStartX = null;
   let touchStartY = null;
+  let activeStream = null;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -200,6 +210,99 @@
     }
   });
 
+  function setDemoStatus(message, isLive = false) {
+    if (!demoStatus) return;
+    const textEl = demoStatus.querySelector('span:last-child');
+    if (textEl) textEl.innerHTML = message;
+    demoStatus.classList.toggle('is-live', isLive);
+  }
+
+  function stopScreenShare() {
+    if (activeStream) {
+      activeStream.getTracks().forEach((track) => track.stop());
+      activeStream = null;
+    }
+
+    if (demoVideo) {
+      demoVideo.srcObject = null;
+      demoVideo.hidden = true;
+      demoVideo.classList.remove('is-cover');
+    }
+
+    if (phonePlaceholder) phonePlaceholder.hidden = false;
+    if (phoneScreen) phoneScreen.classList.remove('is-live');
+    if (startShareBtn) startShareBtn.textContent = 'Compartilhar tela (scrcpy)';
+    if (toggleFitBtn) {
+      toggleFitBtn.hidden = true;
+      toggleFitBtn.textContent = 'Preencher tela';
+    }
+    if (stopShareBtn) stopShareBtn.hidden = true;
+
+    setDemoStatus('Clique no celular ao lado ou no botão acima para selecionar a janela do <code>scrcpy</code>.', false);
+  }
+
+  async function startScreenShare() {
+    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== 'function') {
+      setDemoStatus('Compartilhamento de tela indisponível neste contexto. Abra via HTTPS ou localhost.', false);
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getDisplayMedia({
+        video: { cursor: 'always' },
+        audio: false,
+      });
+
+      if (activeStream) {
+        activeStream.getTracks().forEach((track) => track.stop());
+      }
+
+      activeStream = stream;
+      if (demoVideo) {
+        demoVideo.srcObject = stream;
+        demoVideo.hidden = false;
+        demoVideo.play?.().catch(() => {});
+      }
+
+      if (phonePlaceholder) phonePlaceholder.hidden = true;
+      if (phoneScreen) phoneScreen.classList.add('is-live');
+      if (startShareBtn) startShareBtn.textContent = 'Trocar janela';
+      if (toggleFitBtn) toggleFitBtn.hidden = false;
+      if (stopShareBtn) stopShareBtn.hidden = false;
+
+      const [videoTrack] = stream.getVideoTracks();
+      if (videoTrack) {
+        videoTrack.addEventListener('ended', stopScreenShare, { once: true });
+      }
+
+      setDemoStatus('Espelhamento ativo ao vivo.', true);
+    } catch (err) {
+      if (err && err.name !== 'AbortError' && err.name !== 'NotAllowedError') {
+        setDemoStatus('Não foi possível iniciar o compartilhamento de tela.', false);
+      }
+    }
+  }
+
+  if (startShareBtn) startShareBtn.addEventListener('click', startScreenShare);
+  if (stopShareBtn) stopShareBtn.addEventListener('click', stopScreenShare);
+  if (toggleFitBtn && demoVideo) {
+    toggleFitBtn.addEventListener('click', () => {
+      const isCover = demoVideo.classList.toggle('is-cover');
+      toggleFitBtn.textContent = isCover ? 'Ajustar imagem' : 'Preencher tela';
+    });
+  }
+  if (phoneScreen) {
+    phoneScreen.addEventListener('click', () => {
+      if (!activeStream) startScreenShare();
+    });
+    phoneScreen.addEventListener('keydown', (event) => {
+      if ((event.key === 'Enter' || event.key === ' ') && !activeStream) {
+        event.preventDefault();
+        startScreenShare();
+      }
+    });
+  }
+
   // Navegação por teclado
   document.addEventListener('keydown', (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
@@ -212,6 +315,10 @@
         event.preventDefault();
         closeOverview();
       }
+      return;
+    }
+
+    if (event.key === ' ' && (tag === 'BUTTON' || event.target === phoneScreen)) {
       return;
     }
 
