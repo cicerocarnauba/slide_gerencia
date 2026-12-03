@@ -358,10 +358,6 @@ code {
   border-left: 5px solid var(--navy);
 }
 
-.card--accent-left {
-  border-left: 5px solid var(--teal);
-}
-
 .card--compact {
   padding: clamp(13px, 1.45vw, 22px) clamp(16px, 1.8vw, 26px);
   gap: 6px;
@@ -703,7 +699,7 @@ code {
   max-width: 220px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: clamp(10px, 1vw, 14px) clamp(12px, 1.2vw, 16px);
   box-shadow: var(--shadow-card);
   display: flex;
