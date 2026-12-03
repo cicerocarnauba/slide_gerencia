@@ -617,7 +617,7 @@ code {
 /* ==================== SLIDE 06 · TIMELINE ARTÍSTICA ==================== */
 .art-timeline {
   position: relative;
-  padding: clamp(18px, 2.2vh, 28px) clamp(14px, 1.8vw, 24px);
+  padding: clamp(14px, 1.8vh, 22px) clamp(14px, 1.8vw, 24px);
   background:
     repeating-linear-gradient(
       90deg,
@@ -634,7 +634,7 @@ code {
   width: 100%;
   top: 50%;
   transform: translateY(-50%);
-  height: clamp(128px, 18vh, 176px);
+  height: clamp(106px, 15vh, 146px);
   pointer-events: none;
   z-index: 1;
 }
@@ -672,7 +672,7 @@ code {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: clamp(8px, 1vw, 14px);
-  min-height: clamp(248px, 33vh, 330px);
+  min-height: clamp(205px, 28vh, 265px);
 }
 
 .art-node {
